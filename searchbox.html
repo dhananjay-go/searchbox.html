@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Search Matrix</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #020208;
+            overflow: hidden;
+            position: relative;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        /* --- Futuristic Digital Grid Background --- */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background-image: 
+                linear-gradient(rgba(0, 242, 254, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 254, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(500px) rotateX(60deg);
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 800px; }
+        }
+
+        /* --- Moving Holographic Blue Orbs --- */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: 0;
+            opacity: 0.4;
+            mix-blend-mode: screen;
+        }
+
+        .orb-1 {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, #00f2fe 0%, #4facfe 100%);
+            top: -10%;
+            left: 10%;
+            animation: floatOrb 15s infinite ease-in-out alternate;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #0000ff 0%, #00f2fe 100%);
+            bottom: -10%;
+            right: 10%;
+            animation: floatOrb 22s infinite ease-in-out alternate-reverse;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(80px, -60px) scale(1.1); }
+            100% { transform: translate(-40px, 80px) scale(0.9); }
+        }
+
+        /* --- Cyber Terminal Container --- */
+        .terminal-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 560px;
+            padding: 40px;
+            background: rgba(4, 8, 20, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid #00f2fe;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.15),
+                        inset 0 0 20px rgba(0, 242, 254, 0.1);
+            text-align: center;
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+        }
+
+        /* Corner Tech Accents */
+        .terminal-container::after {
+            content: 'SYS.LOC // ONLINE';
+            position: absolute;
+            bottom: 8px;
+            right: 25px;
+            font-size: 10px;
+            color: rgba(0, 242, 254, 0.4);
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
+        }
+
+        p.subtitle {
+            color: #708090;
+            font-size: 13px;
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- Futuristic Input Box --- */
+        .search-box-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            padding: 4px 4px 4px 18px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box-wrapper:focus-within {
+            border-color: #00f2fe;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+        }
+
+        /* Laser Line Scan effect on focus */
+        .search-box-wrapper::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: #00f2fe;
+            box-shadow: 0 0 10px #00f2fe;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .search-box-wrapper:focus-within::before {
+            opacity: 1;
+        }
+
+        .search-icon {
+            width: 18px;
+            height: 18px;
+            stroke: rgba(0, 242, 254, 0.5);
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .search-box-wrapper:focus-within .search-icon {
+            stroke: #00f2fe;
+            filter: drop-shadow(0 0 5px #00f2fe);
+        }
+
+        input[type="text"] {
+            flex: 1;
+            background: none;
+            border: none;
+            outline: none;
+            color: #00f2fe;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 14px 0;
+            letter-spacing: 1px;
+        }
+
+        input[type="text"]::placeholder {
+            color: rgba(0, 242, 254, 0.3);
+        }
+
+        /* --- Cyberpunk Submit Button --- */
+        button {
+            background: transparent;
+            color: #00f2fe;
+            border: 1px solid #00f2fe;
+            padding: 12px 28px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-transform: uppercase;
+            position: relative;
+            transition: all 0.2s ease;
+            overflow: hidden;
+        }
+
+        button:hover {
+            background: #00f2fe;
+            color: #020208;
+            box-shadow: 0 0 15px #00f2fe;
+        }
+
+        /* --- Telemetry / Status Section --- */
+        #status {
+            margin-top: 25px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            min-height: 18px;
+            text-transform: uppercase;
+        }
+        
+        .status-loading { color: #ffaa00; text-shadow: 0 0 8px #ffaa00; }
+        .status-success { color: #00ff66; text-shadow: 0 0 8px #00ff66; }
+        .status-error { color: #ff0055; text-shadow: 0 0 8px #ff0055; }
+    </style>
+</head>
+<body>
+
+<!-- Holographic Moving Blue Circles -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- Cyber Search Terminal -->
+<div class="terminal-container">
+    <h2>Data Ingestion</h2>
+    <p class="subtitle">Transmit search matrices directly to mainframe</p>
+    
+    <form id="searchForm" action="https://formspree.io/f/mlgkrlwd" method="POST">
+        <div class="search-box-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" name="search_query" id="searchQuery" placeholder="ENTER TRANSMISSION..." required autocomplete="off">
+            <button type="submit">Execute</button>
+        </div>
+    </form>
+    <p id="status"></p>
+</div>
+
+<script>
+    const form = document.getElementById('searchForm');
+    const status = document.getElementById('status');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault(); 
+        
+        status.className = "status-loading";
+        status.textContent = ">>> INITIALIZING TRANSMISSION...";
+
+        const data = new FormData(form);
+        
+        try {
+            const response = await fetch(form.action, {
+                method: form.method,
+                body: data,
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (response.ok) {
+                status.className = "status-success";
+                status.textContent = ">>> TRANSMISSION SUCCESSFULLY INGESTED.";
+                form.reset();
+            } else {
+                status.className = "status-error";
+                status.textContent = ">>> ERROR: PIPELINE BLOCKAGE DETECTED.";
+            }
+        } catch (error) {
+            status.className = "status-error";
+            status.textContent = ">>> UPLINK FAILURE: RECONNECT NET.";
+        }
+    });
+</script>
+
+</body>
+</html>
